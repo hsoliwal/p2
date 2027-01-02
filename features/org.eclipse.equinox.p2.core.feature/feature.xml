@@ -2,7 +2,7 @@
 <feature
       id="org.eclipse.equinox.p2.core.feature"
       label="%featureName"
-      version="1.7.1300.qualifier"
+      version="1.7.1400.qualifier"
       provider-name="%providerName"
       license-feature="org.eclipse.license"
       license-feature-version="0.0.0">
@@ -18,12 +18,6 @@
    <license url="%licenseURL">
       %license
    </license>
-
-   <requires>
-      <import plugin="org.eclipse.ecf.provider.filetransfer.httpclient5" version="1.1.0" match="compatible"/>
-      <import filter="(osgi.os=win32)" plugin="org.eclipse.ecf.provider.filetransfer.httpclient5.win32" version="1.1.0" match="compatible"/>
-      <import plugin="org.eclipse.ecf.provider.filetransfer.httpclientjava" version="2.1.0" match="compatible"/>
-   </requires>
 
    <plugin
          id="org.eclipse.equinox.p2.artifact.repository"
@@ -95,6 +89,19 @@
 
    <plugin
          id="org.eclipse.equinox.p2.transport.ecf"
+         version="0.0.0"/>
+
+   <plugin
+         id="org.eclipse.equinox.p2.ecf.filetransfer"
+         version="0.0.0"/>
+
+   <plugin
+         id="org.eclipse.equinox.p2.ecf.filetransfer.httpclient5"
+         version="0.0.0"/>
+
+   <plugin
+         id="org.eclipse.equinox.p2.ecf.filetransfer.httpclient5.win32"
+         os="win32"
          version="0.0.0"/>
 
    <plugin
