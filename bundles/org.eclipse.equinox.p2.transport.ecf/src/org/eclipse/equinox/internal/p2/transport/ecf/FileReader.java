@@ -27,11 +27,10 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import org.eclipse.core.runtime.*;
 import org.eclipse.core.runtime.jobs.Job;
-import org.eclipse.ecf.core.security.IConnectContext;
-import org.eclipse.ecf.filetransfer.*;
-import org.eclipse.ecf.filetransfer.events.*;
-import org.eclipse.ecf.filetransfer.identity.*;
-import org.eclipse.ecf.filetransfer.service.IRetrieveFileTransferFactory;
+import org.eclipse.equinox.internal.p2.ecf.filetransfer.core.security.IConnectContext;
+import org.eclipse.equinox.internal.p2.ecf.filetransfer.*;
+import org.eclipse.equinox.internal.p2.ecf.filetransfer.events.*;
+import org.eclipse.equinox.internal.p2.ecf.filetransfer.identity.*;
 import org.eclipse.equinox.internal.p2.core.helpers.LogHelper;
 import org.eclipse.equinox.internal.p2.repository.*;
 import org.eclipse.equinox.internal.p2.repository.Messages;
@@ -97,7 +96,7 @@ public final class FileReader extends FileTransferJob implements IFileTransferLi
 		}
 		extraRequestHeaders.put("User-Agent", userAgent); //$NON-NLS-1$
 		options = new HashMap<>(1);
-		options.put(org.eclipse.ecf.filetransfer.IRetrieveFileTransferOptions.REQUEST_HEADERS, extraRequestHeaders);
+		options.put(org.eclipse.equinox.internal.p2.ecf.filetransfer.IRetrieveFileTransferOptions.REQUEST_HEADERS, extraRequestHeaders);
 	}
 
 	private static IFileReaderProbe testProbe;
@@ -520,12 +519,7 @@ public final class FileReader extends FileTransferJob implements IFileTransferLi
 			IProgressMonitor monitor)
 			throws CoreException, FileNotFoundException, AuthenticationFailedException, JREHttpClientRequiredException {
 
-		IRetrieveFileTransferFactory factory = Activator.getDefault().getRetrieveFileTransferFactory();
-		if (factory == null) {
-			throw RepositoryStatusHelper.fromMessage(Messages.ecf_configuration_error);
-		}
-
-		IRetrieveFileTransferContainerAdapter adapter = factory.newInstance();
+		IRetrieveFileTransferContainerAdapter adapter = FileTransfers.newRetrieveAdapter();
 		adapter.setConnectContextForAuthentication(connectContext);
 
 		this.exception = null;
